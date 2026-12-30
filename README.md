@@ -14,7 +14,7 @@
 <br/>
 
 <p align="center">
-  <b>A production-grade, 5-page enterprise aviation intelligence suite modeling 3,000,000 flight records (2019–2023) across 18 major US airlines and 350+ commercial airports. Engineered with VertiPaq in-memory columnar compression, explicit DAX KPIs, dynamic report page tooltips, carrier drill-through profiling, collapsible slicer bookmark panels, built-in arrow navigation, and 6-month predictive volume forecasting.</b>
+  <b>A production-grade, 5-page enterprise aviation intelligence suite modeling 3,000,000 flight records (2019–2023) across 18 major US airlines and 350+ commercial airports. Engineered with VertiPaq in-memory columnar compression, explicit DAX KPIs, dynamic report page tooltips, carrier drill-through profiling, collapsible bookmark filter bars, persistent top-bar tab navigation, and time-series trend analytics.</b>
 </p>
 
 [📊 Visual Showcase](#-visual-project-showcase--screenshot-analysis) •
@@ -61,17 +61,18 @@
    - [Core Explicit DAX Measures](#2-core-explicit-dax-measures)
    - [Row-Level Calculated Columns & Classification Logic](#3-row-level-calculated-columns--classification-logic)
 7. [Interactive UX, Navigation & Multi-Tier Analytics Framework](#-interactive-ux-navigation--multi-tier-analytics-framework)
-   - [Collapsible / Slide-Out Slicer Panel (Bookmarks)](#1-collapsible--slide-out-slicer-panel-bookmarks)
+   - [Collapsible Horizontal Filter Bar (Bookmarks)](#1-collapsible-horizontal-filter-bar-bookmarks)
    - [Custom Contextual Report Page Tooltip (`Tooltip_Airport`)](#2-custom-contextual-report-page-tooltip-tooltip_airport)
    - [Airline Performance Drill-Through Architecture](#3-airline-performance-drill-through-architecture)
-   - [Native Sequential Arrow Navigation](#4-native-sequential-arrow-navigation)
-   - [Predictive 6-Month Time Series Volume Forecasting](#5-predictive-6-month-time-series-volume-forecasting)
+   - [Top-Bar Tab Navigation](#4-top-bar-tab-navigation)
+   - [Time Series Trend & Forecast Analytics](#5-time-series-trend--forecast-analytics)
 8. [Visual Project Showcase & Screenshot Analysis](#-visual-project-showcase--screenshot-analysis)
-   - [Exhibit 1: Page 1 — Overview Dashboard (`assets/Screenshot 2026-11-05 090310.png`)](#exhibit-1-page-1--overview-dashboard)
-   - [Exhibit 2: Page 2 — Airline Performance Matrix (`assets/Screenshot 2026-11-05 090344.png`)](#exhibit-2-page-2--airline-performance-matrix)
-   - [Exhibit 3: Page 3 — Route & Airport Map (`assets/Screenshot 2026-11-05 090426.png`)](#exhibit-3-page-3--route--airport-map)
-   - [Exhibit 4: Page 4 — Drill-Through Detail Audit (`assets/Screenshot 2026-11-05 090443.png`)](#exhibit-4-page-4--drill-through-detail-audit)
-   - [Exhibit 5: Page 5 — Trends & Predictive Forecast (`assets/Screenshot 2026-11-05 090501.png`)](#exhibit-5-page-5--trends--predictive-forecast)
+   - [Exhibit 1: Page 1 — Overview Dashboard (`assets/Images/1. Flight delays.png`)](#exhibit-1-page-1--overview-dashboard)
+   - [Exhibit 2: Page 2 — Airline Performance Matrix (`assets/Images/2. Performance.png`)](#exhibit-2-page-2--airline-performance-matrix)
+   - [Exhibit 3: Page 3 — Route & Airport Map (`assets/Images/3. Map.png`)](#exhibit-3-page-3--route--airport-map)
+   - [Exhibit 4: Page 4 — Drill-Through Detail Audit (`assets/Images/4. Drillthrough.png`)](#exhibit-4-page-4--drill-through-detail-audit)
+   - [Exhibit 5: Page 5 — Trends & Forecast (`assets/Images/5. Trends&forecast.png`)](#exhibit-5-page-5--trends--forecast)
+   - [Exhibit 6: Custom Report Page Tooltip (`assets/Images/6. Tooltip.png`)](#exhibit-6-custom-report-page-tooltip)
 9. [Airline Benchmark & Fleet Comparison Matrix](#-airline-benchmark--fleet-comparison-matrix)
 10. [Strategic Aviation Insights & Operational Findings](#-strategic-aviation-insights--operational-findings)
 11. [UI/UX Design System & Executive Canvas Standards](#-uiux-design-system--executive-canvas-standards)
@@ -97,7 +98,7 @@ This project delivers an end-to-end **US Airline On-Time Performance & Flight De
 2. **Airline Punctuality & Cancellation Benchmarks**: Comparative analysis across 18 major and regional carriers, identifying carriers with severe delay exposure (e.g., JetBlue `B6` at 18.2 min avg delay) versus reliable performers (e.g., Delta `DL` at 86.0% on-time).
 3. **Geospatial Route & Airport Intelligence**: Bubble map visualization of departure volumes and delay intensities across 350+ commercial airports and all US states, coupled with custom hover tooltip analytics.
 4. **Granular Transactional Drill-Through**: One-click contextual investigation allowing flight dispatchers and analysts to inspect individual carrier flights down to exact date, departure delay, arrival delay, and cancellation reasons.
-5. **Time Series Seasonality & 6-Month Forecasting**: Multi-year monthly delay curves and native algorithmic volume forecasting to assist airline scheduling and resource planning.
+5. **Time Series Seasonality & Volume Trend Analysis**: Multi-year monthly delay/volume curves and a yearly trendline visual to support airline scheduling and resource planning.
 
 ---
 
@@ -172,7 +173,7 @@ flowchart TD
     B --> E["Geographic Parsing: State extracted from ORIGIN_CITY ('City, ST' -> 'ST')"]
     B --> F["Categorical Decoding: CANCELLATION_CODE (A->Carrier, B->Weather, C->NAS, D->Security)"]
     C & D & E & F --> G["Row Classification: Delay_Status (On Time vs. Delayed vs. Cancelled vs. Diverted)"]
-    G --> H["VertiPaq Columnar Tabular Model Loading (PR.5.pbix)"]
+    G --> H["VertiPaq Columnar Tabular Model Loading (PR_5.pbix)"]
 ```
 
 ### Key ETL Pipeline Transformations:
@@ -373,10 +374,10 @@ State = TRIM(RIGHT(FlightData[ORIGIN_CITY], 2))
 
 The reporting suite incorporates several UX design patterns that streamline navigation and enable progressive detail disclosure:
 
-### 1. Collapsible / Slide-Out Slicer Panel (Bookmarks)
-On the **Overview** dashboard (Page 1), screen space is preserved through a dedicated collapsible filter panel governed by two native Power BI bookmarks:
-* **`Slicer_Visible`**: Displays the filter container grouping multi-select slicers for `Flight_Year`, `AIRLINE`, and `Delay_Status`. Triggered by the **"Show Filter"** action button.
-* **`Slicer_Hidden`**: Seamlessly collapses and hides the slicer group (`visualContainerGroups: 9d97c5b609ca9d9650d6`), restoring full visual canvas width for charts. Triggered by the **"Hide Filter"** action button.
+### 1. Collapsible Horizontal Filter Bar (Bookmarks)
+On the **Overview** dashboard (Page 1), screen space is managed through a dedicated horizontal filter toolbar beneath the KPI card row, governed by two native Power BI bookmarks:
+* **`Slicer_Visible`**: Displays the horizontal dropdown slicer cards for `Delay_Status`, `Flight_Year`, and `AIRLINE` alongside the filter controls. Triggered by the dark navy **"Show Filter"** action button.
+* **`Slicer_Hidden`**: Collapses and hides the slicer group (`visualContainerGroups: 9d97c5b609ca9d9650d6`) for a cleaner executive presentation view. Triggered by the dark navy **"Hide Filter"** action button.
 
 ```mermaid
 stateDiagram-v2
@@ -404,157 +405,152 @@ To avoid visual clutter on the geographic map visual while preserving route gran
 From the **Airline Performance** page (Page 2), users can right-click any carrier in the performance matrix or bar charts to drill through into **Page 4 (Drill-Through Detail)**:
 * **Drill-Through Parameter**: Binds dynamically on `FlightData.AIRLINE_CODE`.
 * **Filtered Execution**: Automatically isolates the target carrier across all transactional tables, monthly cancellation distributions, cause donut charts, and year-over-year on-time ribbons.
-* **Return Navigation**: Equipped with a custom prominent red action button labeled **"Back to Airline Performance"** configured with native back navigation (`shapeType: 'back'`).
+* **Return Navigation**: Equipped with a dark navy rounded action button labeled **"Back to Airline"** configured with native back navigation (`shapeType: 'back'`).
 
 ---
 
-### 4. Native Sequential Arrow Navigation
-Every report page includes styled circular chevron action buttons (`leftArrow` and `rightArrow`) in the top navigation banner, enabling intuitive slide-by-slide executive briefing walkthroughs without requiring users to navigate via bottom sheet tabs:
-* **Overview** $\rightarrow$ Right Arrow $\rightarrow$ **Airline Performance**
-* **Airline Performance** $\leftarrow$ Left Arrow \| Right Arrow $\rightarrow$ **Route & Airport Map**
-* **Route & Airport Map** $\leftarrow$ Left Arrow \| Right Arrow $\rightarrow$ **Drill-Through Detail**
-* **Drill-Through Detail** $\leftarrow$ Left Arrow \| Right Arrow $\rightarrow$ **Trends & Forecast**
-* **Trends & Forecast** $\leftarrow$ Left Arrow $\rightarrow$ **Overview / Route Map**
+### 4. Top-Bar Tab Navigation
+Every report page shares a persistent dark navy header bar featuring the airplane icon, page title on the left, and five rounded pill-style navigation tabs on the right for single-click executive walkthroughs:
+* **Tab Bar**: `Overview` | `Airline Performance` | `Route & Airport Map` | `Drill-Through Detail` | `Trends & Forecast`
+* **Active State Indicator**: The currently viewed page button is highlighted in bright blue (`#2563EB` / corporate cobalt), while inactive tabs blend subtly into the dark navy banner.
 
 ---
 
-### 5. Predictive 6-Month Time Series Volume Forecasting
-The **Trends & Forecast** dashboard incorporates native Power BI algorithmic time-series forecasting:
-* **Target Metric**: `Total_Flights` by continuous monthly calendar timeline (`Flight_Month_Start`).
-* **Forecast Length**: **6 Months** forward projection.
-* **Algorithm**: Additive Holt-Winters Exponential Smoothing capturing annual 12-month aviation seasonality cycles (summer travel surges and Q1 troughs) with a **95% Confidence Interval band**.
+### 5. Time Series Trend & Forecast Analytics
+The **Trends & Forecast** dashboard presents multi-year seasonality curves alongside a yearly trendline visual:
+* **Monthly Multi-Year Curves**: Tracks `Avg_Dep_Delay` and `Total_Flights` across months 1–12 by `Flight_Year` (2019–2023).
+* **Yearly Volume Trendline**: Displays `Total_Flights by Year` with a linear dashed trendline capturing the 2020 pandemic drop, 2021–2022 rebound, and partial-year 2023 sample window.
 
 ---
 
 ## 📸 Visual Project Showcase & Screenshot Analysis
 
 ### Exhibit 1: Page 1 — Overview Dashboard
-> **Screenshot File**: [`assets/Screenshot 2026-11-05 090310.png`](assets/Screenshot%202026-11-05%20090310.png)  
-> **Dimensions**: `1277 x 720` | **Visual Layout**: Executive KPI Cards, Gauge, Donut Charts & Slide-Out Slicer
+> **Screenshot File**: [`assets/Images/1. Flight delays.png`](assets/Images/1.%20Flight%20delays.png)  
+> **Dimensions**: `1430 x 805` | **Visual Layout**: Dark Navy Tab Header, 5 KPI Cards, Collapsible Filter Bar, Donut Charts & Radial Gauge
 
 <div align="center">
-  <img src="assets/Screenshot%202026-11-05%20090310.png" width="95%" alt="Flight Delays 2019-2023 Overview Dashboard" />
+  <img src="assets/Images/1.%20Flight%20delays.png" width="95%" alt="Flight Delays 2019-2023 Overview Dashboard" />
 </div>
 
 #### Visual & Analytical Breakdown:
-1. **Executive Metric Cards (Top Left)**:
-   - **Total_Flights**: Displays `3M` scheduled operations.
-   - **On_Time_Rate%**: Displays `82.3%`.
-   - **Total_Cancelled**: Displays `79K` cancellations.
-   - **Cancellation_Rate%**: Displays `2.64%`.
-2. **Airline KPI Summary Multi-Card**:
-   - Secondary executive summary ribbon aggregating `10.1 min` Avg Dep Delay, `2.64%` Cancellation Rate, `82.3%` On-Time Rate, `79K` Cancelled, and `3M` Flights.
-3. **Flight Cancellations by Cause (Donut Chart - Bottom Left)**:
-   - Visualizes the 79,140 flight cancellations partitioned by DOT root causes:
-     - **Weather (`B`)**: `29K` flights (**36.36%**) — dominant cancellation trigger.
-     - **National Airspace System / FAA (`C`)**: `24K` flights (**30.85%**).
-     - **Carrier Mechanical & Operations (`A`)**: `19K` flights (**24.61%**).
-     - **Security (`D`)**: `6K` flights (**8.18%**).
-4. **Delay_Status Breakdown (Donut Chart - Bottom Center)**:
-   - Categorizes 3,000,000 operations: **2M On Time (79.95%)**, **1M Delayed (17.18%)**, **79K Cancelled (2.64%)**, and **7K Diverted (0.24%)**.
-5. **Overall On-Time Rate vs. 80% Target (Radial Gauge - Bottom Right)**:
-   - Features a high-visibility gauge tracking the national `82.3%` performance against the DOT contractual benchmark of `80.0%`, with target markers and status fills.
-6. **Collapsible Slicer Panel (Right)**:
-   - Housing interactive filtering buttons ("Show Filter", "Hide Filter") and multi-select slicers for `Delay_Status`, `AIRLINE`, and `Flight_Year` (2019 to 2023).
+1. **Top Header & Tab Navigation**:
+   - Dark navy banner displaying the airplane emblem, **`Flight Delays 2019–2023`** title, and 5 navigation tabs with **`Overview`** highlighted in bright blue.
+2. **Executive Metric Cards (Top Row — 5 Blue-Accented Cards)**:
+   - **Total flights**: `3M` scheduled operations.
+   - **On-time rate**: `82.3%`.
+   - **Avg departure delay (min)**: `10.1`.
+   - **Cancelled flights**: `79K` cancellations.
+   - **Cancellation rate**: `2.64%`.
+3. **Collapsible Horizontal Filter Bar (Middle Row)**:
+   - Dark navy **"Show Filter"** and **"Hide Filter"** bookmark buttons positioned next to inline dropdown slicers for `Delay_Status`, `Flight_Year`, and `AIRLINE`.
+4. **Cancellations by cause (Donut Chart — Bottom Left)**:
+   - Visualizes the `79K` flight cancellations by `CANCELLATION_CODE` (`29K / 36.36%`, `24K / 30.85%`, `19K / 24.61%`, `6K / 8.18%`; displayed legend labels show `Weather`, `Security`, `No Reason`, and `National Air S...`).
+5. **Flights by delay status (Donut Chart — Bottom Center)**:
+   - Categorizes the `3M` operations: **On Time `2M (79.95%)`**, **Delayed `1M (17.18%)`**, **Cancelled** (red slice, `2.64%`), and **Diverted `0M (0.24%)`**.
+6. **On-time rate vs 80% target (Radial Gauge — Bottom Right)**:
+   - Teal radial gauge tracking the national **`82.3%`** on-time rate on a `0.0%`–`100.0%` scale with an orange target marker at **`80.0%`**.
 
 ---
 
 ### Exhibit 2: Page 2 — Airline Performance Matrix
-> **Screenshot File**: [`assets/Screenshot 2026-11-05 090344.png`](assets/Screenshot%202026-11-05%20090344.png)  
-> **Dimensions**: `1197 x 672` | **Visual Layout**: Comparative Bar Charts, Cross-Tabular Table & Heatmap Matrix
+> **Screenshot File**: [`assets/Images/2. Performance.png`](assets/Images/2.%20Performance.png)  
+> **Dimensions**: `1432 x 805` | **Visual Layout**: Year Tile Slicer, Stacked Bar Charts, Cancellation Heatmap Matrix & Airline Scorecard
 
 <div align="center">
-  <img src="assets/Screenshot%202026-11-05%20090344.png" width="95%" alt="Flight Delays 2019-2023 Airline Performance" />
+  <img src="assets/Images/2.%20Performance.png" width="95%" alt="Flight Delays 2019-2023 Airline Performance" />
 </div>
 
 #### Visual & Analytical Breakdown:
-1. **Top 10 Airlines by Cancellation Count (Horizontal Clustered Bar - Top Left)**:
-   - Highlights absolute cancellation volumes by carrier:
-     - **Southwest Airlines (`WN`)**: Leads the nation with **19.5K cancellations** (~19,465), driven by its high-frequency point-to-point network vulnerability during winter storm cycles.
-     - **American Airlines (`AA`)**: Second highest with **10.9K cancellations** (~10,907).
-     - **SkyWest (`OO`)**: **7.7K cancellations** (~7,745).
-     - **Delta (`DL`)**: **6.0K cancellations** (~5,982).
-     - **United (`UA`)**: **5.5K cancellations** (~5,536).
-2. **Top 10 Airlines by Average Departure Delay (Horizontal Clustered Bar - Bottom Left)**:
-   - Ranks carriers by departure delay duration in minutes:
-     - **JetBlue Airways (`B6`)**: **18.2 minutes** average delay — highest among major US carriers due to dense Northeast Corridor airspace congestion (JFK/BOS).
-     - **Frontier Airlines (`F9`)**: **16.0 minutes** average delay.
-     - **Allegiant Air (`G4`)**: **13.9 minutes** average delay.
-     - **Spirit Airlines (`NK`)**: **13.0 minutes** average delay.
-     - **ExpressJet (`EV`)**: **12.8 minutes** average delay.
-3. **Carrier Benchmark Summary Table (Top Center)**:
-   - Tabulates `AIRLINE_CODE`, `Total_Flights`, `Cancellation_Rate%`, and `On_Time_Rate%`. Highlights regional carrier `EV` with the highest overall cancellation rate at `5.57%` alongside ultra-low-cost carrier `G4` at `4.52%`.
-4. **Airline Cancellation Rate Heatmap by Year (Matrix Visual - Bottom Center)**:
-   - Displays annual cancellation rates per carrier from 2019 to 2023 with conditional background color formatting:
-     - Highlights the severe **2020 pandemic surge**, where the national cancellation rate leaped to **6.00%**, with `G4` spiking to **14.84%** and `EV` to **8.00%**.
-     - Shows normalization in 2021 (`1.72%`) and 2023 (`1.68%`).
+1. **Top Header & Year Tile Slicer**:
+   - Persistent dark navy header (**`Airline Performance`** active) above a full-width horizontal `Flight_Year` button slicer (`2019`–`2023`).
+2. **Top 10 airlines by cancellations (Horizontal Bar — Top Left)**:
+   - Scrollable orange-red bar chart highlighting absolute cancellations led by **`WN` (`19K`)**, **`AA` (`11K`)**, **`OO` (`8K`)**, **`DL` (`6K`)**, **`UA` (`6K`)**, and **`YX` (`5K`)**.
+3. **Top 10 airlines by avg departure delay (min) (Horizontal Bar — Bottom Left)**:
+   - Scrollable amber bar chart ranking average departure delay minutes: **`B6` (`18.2`)**, **`F9` (`16.0`)**, **`G4` (`13.9`)**, **`NK` (`13.0`)**, **`EV` (`12.8`)**, and **`AA` (`12.6`)**.
+4. **Cancellation rate by airline and year (Heatmap Matrix — Center)**:
+   - Dark-navy-headed matrix with conditional salmon/coral shading comparing annual cancellation rates (2019–2023 + Total). Spotlights the **2020 pandemic surge** (`6.00%` national total, peaking at **`14.84%`** for `G4`, `8.21%` for `WN`, and `8.00%` for `EV`) versus normalization in 2021 (`1.72%`) and 2023 (`1.68%`).
+5. **Airline scorecard (Table — Right)**:
+   - Scrollable summary table sorted descending by `Cancellation_Rate%`, listing `AIRLINE_CODE`, `Total_Flights`, `Cancellation_Rate%`, and `On_Time_Rate%` (`EV` `5.57%`, `G4` `4.52%`, `YV` `3.65%`, `WN` `3.38%`, overall Total **`3000000`**, **`2.64%`**).
 
 ---
 
 ### Exhibit 3: Page 3 — Route & Airport Map
-> **Screenshot File**: [`assets/Screenshot 2026-11-05 090426.png`](assets/Screenshot%202026-11-05%20090426.png)  
-> **Dimensions**: `1345 x 752` | **Visual Layout**: Dual Geospatial Bubble Maps & Year Range Slider
+> **Screenshot File**: [`assets/Images/3. Map.png`](assets/Images/3.%20Map.png)  
+> **Dimensions**: `1431 x 807` | **Visual Layout**: Dual Geospatial Bubble Maps & Year Range Slicer
 
 <div align="center">
-  <img src="assets/Screenshot%202026-11-05%20090426.png" width="95%" alt="Flight Delays 2019-2023 Route & Airport Map" />
+  <img src="assets/Images/3.%20Map.png" width="95%" alt="Flight Delays 2019-2023 Route & Airport Map" />
 </div>
 
 #### Visual & Analytical Breakdown:
-1. **Year Range Slider (Top Center)**:
-   - Continuous horizontal slider allowing users to isolate any specific year or multi-year interval across 2019–2023.
-2. **US Departure Airports - Flight Volume and Avg Delay (Left Map Visual)**:
-   - Maps 350+ commercial departure airports across North America. Bubble size represents `Total_Flights`, while hover tooltips expose `Avg_Dep_Delay`. Major mega-hubs like Atlanta (`ATL`), Chicago O'Hare (`ORD`), Dallas/Fort Worth (`DFW`), and Denver (`DEN`) appear as prominent departure clusters.
-3. **Cancellation Rate & Volume by State (Right Map Visual)**:
-   - Aggregates operations by US State (`State`), sizing bubbles by `Cancellation_Rate%` with tooltips showing `Total_Flights` and `Total_Cancelled`. Highlights coastal and northeastern states (New York, Florida, Texas, Illinois) as high-volume, high-disruption focal points.
+1. **Year Range Slicer (Top Full-Width Card)**:
+   - Numeric range filter (`2019` to `2023`) allowing quick isolation of individual years or multi-year intervals across both maps.
+2. **Departure airports: flight volume and delay (Left Bing Map)**:
+   - Plots `Total_Flights` and `Avg_Dep_Delay` by `ORIGIN` airport using blue proportional bubbles. Dense hub clusters span major US regions (with a few international geocoding pins).
+3. **Cancellation rate by state (Right Bing Map)**:
+   - Aggregates `Cancellation_Rate%`, `Total_Flights`, and `Total_Cancelled` by `State` across the US (including Alaska and Hawaii).
 4. **Custom Report Page Tooltip Integration**:
-   - Hovering over any individual departure airport dynamically surfaces the `Tooltip_Airport` micro-canvas, displaying total departures and top 5 destination corridors.
+   - Hovering over any departure airport dynamically renders [`Tooltip_Airport`](#exhibit-6-custom-report-page-tooltip) with total flights, cancellation rate, and top 5 destination corridors.
 
 ---
 
 ### Exhibit 4: Page 4 — Drill-Through Detail Audit
-> **Screenshot File**: [`assets/Screenshot 2026-11-05 090443.png`](assets/Screenshot%202026-11-05%20090443.png)  
-> **Dimensions**: `1345 x 757` | **Visual Layout**: Transactional Flight Audit Grid, Cause Donut, Ribbon Chart & Monthly Spikes
+> **Screenshot File**: [`assets/Images/4. Drillthrough.png`](assets/Images/4.%20Drillthrough.png)  
+> **Dimensions**: `1432 x 802` | **Visual Layout**: Carrier KPI Cards, Back Button, On-Time Area/Column Chart, Cause Donut, Flight Detail Grid & Monthly Cancellations
 
 <div align="center">
-  <img src="assets/Screenshot%202026-11-05%20090443.png" width="95%" alt="Flight Delays 2019-2023 Drill-Through Detail" />
+  <img src="assets/Images/4.%20Drillthrough.png" width="95%" alt="Flight Delays 2019-2023 Drill-Through Detail" />
 </div>
 
 #### Visual & Analytical Breakdown:
-1. **Drill-Through Context & Return Button (Top)**:
-   - Binds on `AIRLINE_CODE`. Features a dedicated red button **"Back to Airline Performance"** enabling one-click return to the summary matrix.
-2. **Key Metric Cards (Top Left)**:
-   - Displays carrier-filtered `Total_Flights` and `Cancellation_Rate%`.
-3. **On-Time Rate % by Flight_Year (Ribbon / Area Chart - Middle Left)**:
-   - Tracks annual on-time performance progression across 2019, 2020, 2021, 2022, and 2023, illustrating how carrier punctuality dipped during recovery years.
-4. **Flight Cancellations by Cause (Donut Chart - Top Right)**:
-   - Detailed breakdown of cancellations for the active drill-through selection across Weather (29K / 36.36%), NAS (24K / 30.85%), Security (19K / 24.61%), and Carrier (6K / 8.18%).
-5. **Granular Flight Transaction Audit Grid (Table Visual - Bottom Left)**:
-   - Dissects individual flight records displaying `Year`, `Quarter`, `Month`, `Day`, `ORIGIN`, `DEST`, `Sum of DEP_DELAY`, `Sum of ARR_DELAY`, and `Count of CANCELLATION_CODE`.
-   - **Audit Totals Validated**: Total departure delay minutes reach exactly **`29,583,963.00`** (~29.6M min), arrival delay minutes reach **`12,415,297.00`** (~12.4M min), and row count reaches **`3,000,000`**.
-6. **Cancellations by Month (Bar Chart - Bottom Right)**:
-   - Details monthly cancellation distribution across months 1–12, revealing massive seasonal spikes in **Month 3 (March)** and **Month 4 (April)** reaching up to **15.0K cancellations**, coinciding with severe spring thunderstorms and early-2020 pandemic lockdowns.
+1. **KPI Row & Back Button (Top Left)**:
+   - Displays blue-accented cards for **`Total_Flights` (`3M`)** and **`Cancellation_Rate%` (`2.64%`)** alongside a dark navy rounded **`Back to Airline`** return button.
+2. **On-time rate by year (Column / Area Chart — Middle Left)**:
+   - Tracks `On_Time_Rate%` by `Flight_Year` across `2019`–`2023`, showing the 2020 peak and post-pandemic dip.
+3. **Cancellations by cause (Donut Chart — Top Right)**:
+   - Breaks down `Total_Cancelled` (`79K`) by `CANCELLATION_CODE` (`29K / 36.36%`, `24K / 30.85%`, `19K / 24.61%`, `6K / 8.18%`).
+4. **Flight detail (Audit Table — Bottom Left)**:
+   - Dark-navy-headed transaction grid displaying `Year`, `Quarter`, `Month`, `Day`, `ORIGIN`, `DEST`, `Sum of DEP_DELAY`, `Sum of ARR_DELAY`, and `Count of CANCELLATION_CODE`.
+   - **Audit Totals Validated**: Total departure delay **`2,95,83,963.00`** (~29.6M min), arrival delay **`1,24,15,297.00`** (~12.4M min), and row count **`3000000`**.
+5. **Cancellations by month (Vertical Column Chart — Bottom Right)**:
+   - Orange-red column chart plotting `Total_Cancelled by Flight_Month` (1–12), highlighting spring spikes in **Month 3 (March)** and **Month 4 (April, peaking at `17.4K`)** versus lower autumn volumes (`1.7K` in November).
 
 ---
 
-### Exhibit 5: Page 5 — Trends & Predictive Forecast
-> **Screenshot File**: [`assets/Screenshot 2026-11-05 090501.png`](assets/Screenshot%202026-11-05%20090501.png)  
-> **Dimensions**: `1347 x 762` | **Visual Layout**: Longitudinal Multi-Year Trend Lines & Native 6-Month Time Series Forecast
+### Exhibit 5: Page 5 — Trends & Forecast
+> **Screenshot File**: [`assets/Images/5. Trends&forecast.png`](assets/Images/5.%20Trends&forecast.png)  
+> **Dimensions**: `1431 x 802` | **Visual Layout**: Year Tile Slicer, Multi-Year Monthly Line Charts & Yearly Volume Trendline
 
 <div align="center">
-  <img src="assets/Screenshot%202026-11-05%20090501.png" width="95%" alt="Flight Delays 2019-2023 Trends & Forecast" />
+  <img src="assets/Images/5.%20Trends&forecast.png" width="95%" alt="Flight Delays 2019-2023 Trends & Forecast" />
 </div>
 
 #### Visual & Analytical Breakdown:
-1. **Monthly Average Departure Delay by Year (Line Chart - Top Left)**:
-   - Plots average departure delay in minutes across months 1–12 with discrete color series for each year (2019 [Light Blue], 2020 [Navy], 2021 [Orange], 2022 [Purple], 2023 [Pink]):
-     - **2020 Delay Collapse**: Departs from standard patterns, with delay minutes dropping to nearly 0–4 minutes during peak lockdown months due to empty skies and zero airport congestion.
-     - **Summer Travel Surge**: Consistent delay spikes visible across June–August (Months 6–8) in 2022 and 2023, peaking over **20+ minutes** average delay due to convective summer storm clusters and capacity constraints.
-2. **Monthly Flight Volume by Year (Line Chart - Bottom Left)**:
-   - Displays seasonal flight volume curves. Shows 2019 operating at a high, steady baseline of ~60K–65K flights per month in the sample, the catastrophic 2020 crash dipping below **20K monthly flights** in April/May 2020, and the gradual multi-year recovery curve through 2021–2023.
-3. **Total Monthly Flight Volume - Trend & 6-Month Forecast (Line Chart - Bottom Right)**:
-   - Integrates Power BI's native forecasting engine over the monthly flight volume trend line. Projects flight capacity and expected seasonal demand for the subsequent 6 months with upper and lower bound confidence intervals.
-4. **Year Slicer Matrix (Top Right)**:
-   - Multi-tile slicer for immediate single-click isolation of individual years (2019, 2020, 2021, 2022, 2023).
+1. **Year Tile Slicer (Top Full-Width Card)**:
+   - Horizontal button tiles for isolating `2019`, `2020`, `2021`, `2022`, or `2023`.
+2. **Average departure delay (min) by month (Smooth Line Chart — Top Wide Card)**:
+   - Compares `Avg_Dep_Delay by Flight_Month and Flight_Year` across months 1–12 (`2019` blue, `2020` teal, `2021` amber, `2022` orange-red, `2023` purple), revealing the 2020 near-zero delay collapse and summer 2022–2023 delay peaks exceeding `20 min`.
+3. **Flight volume by month (Smooth Line Chart — Bottom Left)**:
+   - Plots `Total_Flights by Flight_Month and Flight_Year`, contrasting the steady 2019 baseline (~60K+ flights/month) against the April–May 2020 collapse (~20K/month) and multi-year recovery.
+4. **Total flights by year, with trend (Line Chart with Trendline — Bottom Right)**:
+   - Plots `Total_Flights by Year` (2019–2023) in solid blue with a dashed black linear trendline, reflecting the 2020 contraction, 2021–2022 rebound (~0.69M in 2022), and partial-year 2023 sample window (through August).
+
+---
+
+### Exhibit 6: Custom Report Page Tooltip
+> **Screenshot File**: [`assets/Images/6. Tooltip.png`](assets/Images/6.%20Tooltip.png)  
+> **Dimensions**: `498 x 370` | **Visual Layout**: Compact KPI Cards & Top 5 Destination Bar Chart (`Tooltip_Airport`)
+
+<div align="center">
+  <img src="assets/Images/6.%20Tooltip.png" width="55%" alt="Custom Airport Report Page Tooltip" />
+</div>
+
+#### Visual & Analytical Breakdown:
+1. **Compact KPI Header Cards (Top Row)**:
+   - Blue-accented mini cards displaying context-filtered **`Total_Flights` (`3M`)** and **`Cancellation_Rate%` (`2.64%`)**.
+2. **Top5_Destination_Flights by DEST (Horizontal Bar Chart)**:
+   - Bright blue bar chart powered by the `Top5_Destination_Flights` DAX `TOPN` measure, ranking the top 5 destination hubs: **`ATL` (~153K)**, **`DFW` (~129K)**, **`ORD` (~123K)**, **`DEN` (~119K)**, and **`CLT` (~94K)**.
 
 ---
 
@@ -614,34 +610,29 @@ The table below provides a full performance benchmark across all 18 airline carr
 The report adheres to modern enterprise BI design principles:
 
 ```
-┌────────────────────────────────────────────────────────────────────────┐
-│  FLIGHT DELAYS 2019-2023 - [PAGE TITLE]              [Show Filter] [➔] │
-├────────────────────────────────────────────────────────────────────────┤
-│  ┌───────────────┐ ┌───────────────┐ ┌──────────────┐ ┌──────────────┐ │
-│  │ Total Flights │ │ On-Time Rate% │ │Total Cancelled│ │Cancel Rate % │ │
-│  │      3M       │ │     82.3%     │ │     79K      │ │    2.64%     │ │
-│  └───────────────┘ └───────────────┘ └──────────────┘ └──────────────┘ │
-├────────────────────────────────────────┬───────────────────────────────┤
-│                                        │                               │
-│        PRIMARY ANALYTICAL VISUAL       │     SECONDARY KPI / MATRIX    │
-│       (Bar Chart / Geo Map / Line)     │   (Cause Donut / Heatmap /    │
-│                                        │         Radial Gauge)         │
-│                                        │                               │
-├────────────────────────────────────────┴───────────────────────────────┤
-│  [⬅ Previous Page]                                    [Next Page ➔]   │
-└────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────┐
+│ ✈ Flight Delays 2019–2023   [Overview] [Airline Perf] [Map] [Drill] [Trend]│
+├────────────────────────────────────────────────────────────────────────────┤
+│ ┌────────────┐ ┌────────────┐ ┌────────────┐ ┌────────────┐ ┌────────────┐ │
+│ │Total flight│ │On-time rate│ │Avg dep dly │ │Cancelled   │ │Cancel rate │ │
+│ │     3M     │ │   82.3%    │ │    10.1    │ │    79K     │ │   2.64%    │ │
+│ └────────────┘ └────────────┘ └────────────┘ └────────────┘ └────────────┘ │
+│ [Show Filter] [Hide Filter]  [Delay_Status ▾] [Flight_Year ▾] [AIRLINE ▾]  │
+├────────────────────────┬────────────────────────┬──────────────────────────┤
+│ Cancellations by cause │ Flights by delay status│ On-time rate vs 80%      │
+│     (Donut — 79K)      │     (Donut — 3M)       │   (Teal Radial Gauge)    │
+└────────────────────────┴────────────────────────┴──────────────────────────┘
 ```
 
 * **Color Palette**:
-  - Primary Background: Crisp Executive Light Canvas (`#F8F9FA` / `#FFFFFF`).
-  - Brand Operations Accent: Corporate Cobalt Blue (`#0078D4` / `#005A9E`) for flight volume ribbons and active slicers.
-  - Delay & Risk Signal: Crimson Alert Red (`#C0272D` / `#D83B01`) for cancellation counts, severe heatmap cells, and the "Back to Airline Performance" button.
-  - On-Time Target Accent: Emerald Green (`#107C41`) and Target Red on radial gauges for clear 80% threshold evaluation.
-  - Neutral Secondary: Cool Slate Gray (`#605E5C` / `#8A8886`) for card subtitles and grid borders.
-* **Canvas Grid Alignment**:
-  - Primary Dashboards (Pages 2–5): Standard Full HD `1920 x 1080 pixels` (16:9 widescreen layout).
-  - Overview Canvas (Page 1): Executive Compact `1280 x 720 pixels`.
-  - Contextual Tooltip: Micro-analytical Canvas `300 x 400 pixels`.
+  - Header & Table Headers: Deep Aviation Navy (`#0F243E` / dark slate navy) with crisp white typography and pill navigation tabs.
+  - Canvas & Cards: Soft Cool Blue-Gray background (`#EBF1F6`) with rounded white card containers, subtle elevation shadows, and bright cobalt left accent strips on KPI cards.
+  - Primary Brand Accent: Active Tab / Corporate Cobalt Blue (`#2563EB` / `#0078D4`) for active navigation, map bubbles, and year-over-year volume lines.
+  - Delay & Cancellation Signals: Orange-Red (`#E04F26` / `#D83B01`) for cancellation bars and heatmap shading, paired with Amber (`#F59E0B`) for average departure delay bars and warning slices.
+  - On-Time Target Accent: Teal / Emerald (`#00B894` / `#107C41`) for the `On_Time_Rate%` radial gauge and on-time donut slice, with an orange `80.0%` target marker.
+* **Canvas & Export Dimensions**:
+  - Primary Report Pages (Pages 1–5): 16:9 widescreen layout exported at ~`1431 x 805 pixels`.
+  - Custom Report Page Tooltip (`Tooltip_Airport`): Compact `498 x 370 pixels` export.
 
 ---
 
@@ -653,14 +644,14 @@ The report adheres to modern enterprise BI design principles:
 | **2** | **Feature Engineering** | Engineered `Flight_Year`, `Flight_Month`, `Flight_Month_Start`, and extracted `State` from `ORIGIN_CITY`. | ✅ **Completed** |
 | **3** | **FAA Delay Classification** | Formulated row-level calculated column `Delay_Status` applying the official 15-minute DOT delay threshold. | ✅ **Completed** |
 | **4** | **Explicit DAX Metrics** | Engineered centralized measure table `_Measures` containing `Total_Flights`, `Total_Cancelled`, `Cancellation_Rate%`, `On_Time_Rate%`, `Avg_Dep_Delay`. | ✅ **Completed** |
-| **5** | **Slide-Out Filter Panel** | Implemented bookmark state architecture (`Slicer_Visible` & `Slicer_Hidden`) with interactive "Show Filter" / "Hide Filter" buttons. | ✅ **Completed** |
+| **5** | **Collapsible Filter Bar** | Implemented bookmark state architecture (`Slicer_Visible` & `Slicer_Hidden`) powering the horizontal "Show Filter" / "Hide Filter" toolbar. | ✅ **Completed** |
 | **6** | **Target Gauge Analytics** | Constructed radial gauge visual on Overview tracking national `On_Time_Rate%` (`82.3%`) against the contractual `80.0%` DOT benchmark. | ✅ **Completed** |
 | **7** | **Airline Benchmark Matrix** | Developed Top 10 cancellation and delay bar charts, paired with an annual carrier cancellation heatmap matrix. | ✅ **Completed** |
 | **8** | **Dual Geospatial Mapping** | Engineered dual bubble maps plotting departure volumes and state-level cancellation intensities across all 50 US states. | ✅ **Completed** |
 | **9** | **Custom Report Page Tooltip** | Built `Tooltip_Airport` (300x400) rendering airport-specific KPI cards and a dynamic Top 5 destination routes bar chart via DAX `TOPN`. | ✅ **Completed** |
 | **10** | **Airline Drill-Through Engine** | Configured multi-page drill-through bound to `AIRLINE_CODE` leading to granular flight transaction logs with a styled "Back" button. | ✅ **Completed** |
-| **11** | **Time Series Forecasting** | Built monthly flight volume trend visuals integrated with Power BI's native 6-month exponential smoothing forecast model. | ✅ **Completed** |
-| **12** | **Sequential Arrow Navigation** | Embedded paired forward/backward navigation chevron buttons across all 5 pages for presentation flows. | ✅ **Completed** |
+| **11** | **Time Series Trend Analytics** | Built multi-year monthly delay/volume line charts paired with a yearly `Total_Flights` trendline visual. | ✅ **Completed** |
+| **12** | **Top-Bar Tab Navigation** | Built a persistent dark navy top navigation header with 5 rounded tab buttons and active-page highlighting across all pages. | ✅ **Completed** |
 
 ---
 
@@ -680,15 +671,18 @@ The report adheres to modern enterprise BI design principles:
 
 | File / Directory Path | File Type | Size on Disk | Description |
 | :--- | :---: | :---: | :--- |
-| **[`PR.5.pbix`](PR.5.pbix)** | Power BI File | `78.2 MB` | Complete Power BI Desktop report containing the tabular VertiPaq model, 5 report pages, 1 tooltip canvas, DAX measures, bookmarks, and forecasting visuals. |
-| **[`flights_sample_3m.csv`](flights_sample_3m.csv)** | Raw Dataset | `614.1 MB` | Bureau of Transportation Statistics (BTS) 3-million-flight sample dataset spanning 2019 to 2023 across 32 operational columns. |
-| **[`assets/`](assets/)** | Directory | `~1.2 MB` | High-resolution visual documentation screenshots capturing all 5 report pages. |
-| ├── [`Screenshot 2026-11-05 090310.png`](assets/Screenshot%202026-11-05%20090310.png) | PNG Image | `115 KB` | Visual Exhibit 1: Page 1 — Overview Dashboard with gauge and slide-out slicer. |
-| ├── [`Screenshot 2026-11-05 090344.png`](assets/Screenshot%202026-11-05%20090344.png) | PNG Image | `101 KB` | Visual Exhibit 2: Page 2 — Airline Performance Matrix, bar charts, and annual cancellation heatmap. |
-| ├── [`Screenshot 2026-11-05 090426.png`](assets/Screenshot%202026-11-05%20090426.png) | PNG Image | `691 KB` | Visual Exhibit 3: Page 3 — Route & Airport Geospatial Bubble Map across US hubs and states. |
-| ├── [`Screenshot 2026-11-05 090443.png`](assets/Screenshot%202026-11-05%20090443.png) | PNG Image | `97.5 KB` | Visual Exhibit 4: Page 4 — Drill-Through Detail Audit grid, delay minutes, and monthly spikes. |
-| └── [`Screenshot 2026-11-05 090501.png`](assets/Screenshot%202026-11-05%20090501.png) | PNG Image | `105 KB` | Visual Exhibit 5: Page 5 — Trends & 6-Month Predictive Volume Forecast lines. |
-| **[`README.md`](README.md)** | Documentation | `~38 KB` | Enterprise technical BI documentation, mathematical formulation breakdowns, architecture diagrams, and aviation findings. |
+| **[`PR_5.pbix`](PR_5.pbix)** | Power BI File | `78.2 MB` | Complete Power BI Desktop report containing the redesigned UI/layout, tabular VertiPaq model, 5 report pages, 1 tooltip canvas, DAX measures, bookmarks, and trend visuals. |
+| **[`.gitignore`](.gitignore)** | Git Config | `86 B` | Excludes large raw CSV dataset files (`*.csv`, `flights_sample_3m.csv`) exceeding GitHub's 100 MB file limit. |
+| **[`assets/`](assets/)** | Directory | `~615 MB` *(local)* | Holds the raw BTS dataset (local/gitignored) and the `Images/` subfolder with updated dashboard screenshots. |
+| ├── [`assets/flights_sample_3m.csv`](assets/flights_sample_3m.csv) | Raw Dataset *(gitignored)* | `614.1 MB` | Bureau of Transportation Statistics (BTS) 3-million-flight sample dataset spanning 2019 to 2023 across 32 operational columns. |
+| └── **[`assets/Images/`](assets/Images/)** | Directory | `~1.2 MB` | High-resolution screenshots capturing the redesigned UI across all 5 report pages and the custom tooltip. |
+| &nbsp;&nbsp;&nbsp;&nbsp;├── [`1. Flight delays.png`](assets/Images/1.%20Flight%20delays.png) | PNG Image | `135.2 KB` | Exhibit 1: Page 1 — Overview Dashboard (`1430 x 805`) with 5 KPI cards, filter bar, donut charts, and radial gauge. |
+| &nbsp;&nbsp;&nbsp;&nbsp;├── [`2. Performance.png`](assets/Images/2.%20Performance.png) | PNG Image | `186.0 KB` | Exhibit 2: Page 2 — Airline Performance (`1432 x 805`) with bar charts, cancellation heatmap matrix, and scorecard table. |
+| &nbsp;&nbsp;&nbsp;&nbsp;├── [`3. Map.png`](assets/Images/3.%20Map.png) | PNG Image | `596.7 KB` | Exhibit 3: Page 3 — Route & Airport Map (`1431 x 807`) with dual geospatial Bing bubble maps and year range slicer. |
+| &nbsp;&nbsp;&nbsp;&nbsp;├── [`4. Drillthrough.png`](assets/Images/4.%20Drillthrough.png) | PNG Image | `126.2 KB` | Exhibit 4: Page 4 — Drill-Through Detail (`1432 x 802`) with back button, on-time chart, audit table, and monthly cancellations. |
+| &nbsp;&nbsp;&nbsp;&nbsp;├── [`5. Trends&forecast.png`](assets/Images/5.%20Trends&forecast.png) | PNG Image | `109.8 KB` | Exhibit 5: Page 5 — Trends & Forecast (`1431 x 802`) with multi-year monthly line charts and yearly volume trendline. |
+| &nbsp;&nbsp;&nbsp;&nbsp;└── [`6. Tooltip.png`](assets/Images/6.%20Tooltip.png) | PNG Image | `19.5 KB` | Exhibit 6: Custom Report Page Tooltip (`498 x 370`) showing airport KPIs and Top 5 destination routes. |
+| **[`README.md`](README.md)** | Documentation | `~53 KB` | Enterprise technical BI documentation, DAX formulations, architecture diagrams, updated UI showcase, and aviation findings. |
 
 ---
 
