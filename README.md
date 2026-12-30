@@ -672,9 +672,9 @@ The report adheres to modern enterprise BI design principles:
 | File / Directory Path | File Type | Size on Disk | Description |
 | :--- | :---: | :---: | :--- |
 | **[`PR_5.pbix`](PR_5.pbix)** | Power BI File | `78.2 MB` | Complete Power BI Desktop report containing the redesigned UI/layout, tabular VertiPaq model, 5 report pages, 1 tooltip canvas, DAX measures, bookmarks, and trend visuals. |
-| **[`.gitignore`](.gitignore)** | Git Config | `86 B` | Excludes large raw CSV dataset files (`*.csv`, `flights_sample_3m.csv`) exceeding GitHub's 100 MB file limit. |
-| **[`assets/`](assets/)** | Directory | `~615 MB` *(local)* | Holds the raw BTS dataset (local/gitignored) and the `Images/` subfolder with updated dashboard screenshots. |
-| ├── [`assets/flights_sample_3m.csv`](assets/flights_sample_3m.csv) | Raw Dataset *(gitignored)* | `614.1 MB` | Bureau of Transportation Statistics (BTS) 3-million-flight sample dataset spanning 2019 to 2023 across 32 operational columns. |
+| **[`.gitignore`](.gitignore)** | Git Config | `59 B` | Git ignore configuration file (dataset CSV exclusion rules removed). |
+| **[`assets/`](assets/)** | Directory | `~615 MB` | Holds the raw BTS dataset and the `Images/` subfolder with updated dashboard screenshots. |
+| ├── [`assets/flights_sample_3m.csv`](assets/flights_sample_3m.csv) | Raw Dataset | `614.1 MB` | Bureau of Transportation Statistics (BTS) 3-million-flight sample dataset spanning 2019 to 2023 across 32 operational columns. |
 | └── **[`assets/Images/`](assets/Images/)** | Directory | `~1.2 MB` | High-resolution screenshots capturing the redesigned UI across all 5 report pages and the custom tooltip. |
 | &nbsp;&nbsp;&nbsp;&nbsp;├── [`1. Flight delays.png`](assets/Images/1.%20Flight%20delays.png) | PNG Image | `135.2 KB` | Exhibit 1: Page 1 — Overview Dashboard (`1430 x 805`) with 5 KPI cards, filter bar, donut charts, and radial gauge. |
 | &nbsp;&nbsp;&nbsp;&nbsp;├── [`2. Performance.png`](assets/Images/2.%20Performance.png) | PNG Image | `186.0 KB` | Exhibit 2: Page 2 — Airline Performance (`1432 x 805`) with bar charts, cancellation heatmap matrix, and scorecard table. |
